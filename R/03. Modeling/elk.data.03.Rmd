@@ -34,23 +34,49 @@ data.03$location <- factor(data.03$location)
 
 elk_dist_period_model <- gam(
   observation ~
-    s(hour, bs = "cc", k = 12) +
-    s(hour, by = disturbance_period, bs = "cc", k = 12) +
     disturbance_period +
+    s(hour, bs = "cc", k = 12) +
+    s(hour, by = disturbance_period, bs = "cc", k = 12),
+  family = nb(),
+  method = "REML",
+  data = data.03
+)
+
+summary(elk_dist_period_model)
+#I removed the location as a random effect in this model
+
+#Quiet recreation, archery hunting interacting with hour have a significant effect (p<0.05). However, disturbance period on its own is not significant.
+
+
+OR...
+
+elk_time_period_model <- gam(
+  observation ~ disturbance_period * time_period +
     s(location, bs = "re"),
   family = nb(),
   method = "REML",
   data = data.03
 )
-#could also do time_period as explanatory variable rather then hour?
 
-summary(elk_dist_period_model)
+summary(elk_time_period_model)
+#added another model to show the number of observations with disturbance period and time period as an interaction term. Not sure which model is preferred or if I can add the time_period into the elk_dist_period_model??
 
-
+#Everything except evening twilight and the interaction between quiet recreation and evening twilight was significant.
 ```
 
 ##**Elk Activity Patterns on Wednesday Compared to Other Days Model
 ```{r}
+data.03$day_of_week <- factor(data.03$day_of_week)
 
+elk_wednesday_model <- gam(
+  observation ~
+    day_of_week * disturbance_period,
+  family = nb(),
+  method = "REML",
+  data = data.03
+)
+
+summary(elk_wednesday_model)
+#Disturbance period, Wednesdays, and the interaction are significant (p<0.05).
 ```
 

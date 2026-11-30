@@ -104,6 +104,13 @@ data.clean <- data.clean %>%
         
 ```
 
+##**Classifying Photos Taken on Wednesdays vs. Other Days of The Week
+```{r}
+data.clean <- data.clean %>%
+  mutate(day_of_week = ifelse(weekdays(image_date_time) == "Wednesday",
+                              "Wednesday", "Other days"))
+```
+
 ##**Creating Function To Caclulate Time Difference Between Photos
 ```{r}
 # I'm making the argument more generic ("dt") so 
