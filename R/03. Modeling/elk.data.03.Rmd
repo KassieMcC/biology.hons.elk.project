@@ -51,8 +51,7 @@ summary(elk_dist_period_model)
 OR...
 
 elk_time_period_model <- gam(
-  observation ~ disturbance_period * time_period +
-    s(location, bs = "re"),
+  observation ~ disturbance_period * time_period,
   family = nb(),
   method = "REML",
   data = data.03
@@ -61,7 +60,7 @@ elk_time_period_model <- gam(
 summary(elk_time_period_model)
 #added another model to show the number of observations with disturbance period and time period as an interaction term. Not sure which model is preferred or if I can add the time_period into the elk_dist_period_model??
 
-#Everything except evening twilight and the interaction between quiet recreation and evening twilight was significant.
+#Everything except evening twilight is significant.
 ```
 
 ##**Elk Activity Patterns on Wednesday Compared to Other Days Model
