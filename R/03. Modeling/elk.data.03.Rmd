@@ -1,0 +1,56 @@
+---
+title: "elk.data.03"
+author: "Kassie McCurrach"
+date: "2026-11-26"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+##**Load Packages
+```{r}
+library(mgcv)
+library(tidyverse)
+```
+
+##**Loading Data From Previous Rmd
+```{r}
+data.03 <- read_csv("data/clean.new.obs.elk.data.03.csv")
+```
+
+##**Human Presence Impacting Elk Temporal Activity Model
+```{r}
+
+```
+
+##**Elk Temporal Activity Patterns Across Three Periods Model
+```{r}
+data.03$disturbance_period <- factor(data.03$disturbance_period)
+
+data.03$location <- factor(data.03$location)
+#have to make disturbance period and location a factor
+
+elk_dist_period_model <- gam(
+  observation ~
+    s(hour, bs = "cc", k = 12) +
+    s(hour, by = disturbance_period, bs = "cc", k = 12) +
+    disturbance_period +
+    s(location, bs = "re"),
+  family = nb(),
+  method = "REML",
+  data = data.03
+)
+#could also do time_period as explanatory variable rather then hour?
+
+summary(elk_dist_period_model)
+
+
+```
+
+##**Elk Activity Patterns on Wednesday Compared to Other Days Model
+```{r}
+
+```
+
