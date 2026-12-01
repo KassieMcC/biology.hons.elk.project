@@ -25,57 +25,63 @@ data.03 <- read_csv("data/clean.new.obs.elk.data.03.csv")
 
 ```
 
-##**Elk Temporal Activity Patterns Across Three Periods Model
+##**Elk Temporal Activity Patterns Across Three Disturbance Periods Model
 ```{r}
-data.03$disturbance_period <- factor(data.03$disturbance_period)
+elk_counts_model_2_data <- data.03 %>%
+  group_by(disturbance_period, time_period, hour) %>%
+  summarise(
+    observations = n())
+#I calculated the number of observations across time periods at each hour of the day while also categorizing them into the disturbance periods as well (quiet recreation, archery hunting, rifle hunting).
 
-data.03$location <- factor(data.03$location)
-#have to make disturbance period and location a factor
+elk_counts_model_2_data$disturbance_period <- factor(elk_counts_model_2_data$disturbance_period)
+#Making disturbance period a factor in order to model it.
 
 elk_dist_period_model <- gam(
-  observation ~
+  observations ~
     disturbance_period +
-    s(hour, bs = "cc", k = 12) +
-    s(hour, by = disturbance_period, bs = "cc", k = 12),
+    time_period +
+    s(hour, bs = "cc") +
+    s(hour, by = disturbance_period, bs = "cc"),
   family = nb(),
   method = "REML",
-  data = data.03
-)
+  data = elk_counts_model_2_data)
 
 summary(elk_dist_period_model)
-#I removed the location as a random effect in this model
+#Quiet recreation is significant
+#No significant difference between time periods
 
-#Quiet recreation, archery hunting interacting with hour have a significant effect (p<0.05). However, disturbance period on its own is not significant.
+plot(elk_dist_period_model)
+#not entirely sure what this plot is saying?
 
-
-OR...
-
-elk_time_period_model <- gam(
-  observation ~ disturbance_period * time_period,
-  family = nb(),
-  method = "REML",
-  data = data.03
-)
-
-summary(elk_time_period_model)
-#added another model to show the number of observations with disturbance period and time period as an interaction term. Not sure which model is preferred or if I can add the time_period into the elk_dist_period_model??
-
-#Everything except evening twilight is significant.
+write_csv(elk_counts_model_2_data, "data/elk.counts.model.data.04.csv")
 ```
 
 ##**Elk Activity Patterns on Wednesday Compared to Other Days Model
 ```{r}
-data.03$day_of_week <- factor(data.03$day_of_week)
+elk_wednesday_model_3_data <- data.03 %>%
+  group_by(day_of_week, disturbance_period, time_period, hour) %>%
+  summarise(
+    observations = n())
+
+elk_wednesday_model_3_data$day_of_week <- factor(elk_wednesday_model_3_data$day_of_week)
 
 elk_wednesday_model <- gam(
-  observation ~
-    day_of_week * disturbance_period,
+  observations ~
+    day_of_week * disturbance_period +
+    time_period +
+    s(hour, bs = "cc") +
+    s(hour, by = day_of_week, bs = "cc"),
   family = nb(),
   method = "REML",
-  data = data.03
-)
+  data = elk_wednesday_model_3_data)
 
 summary(elk_wednesday_model)
-#Disturbance period, Wednesdays, and the interaction are significant (p<0.05).
+#Differences in observations on Wednesdays compared to other days of the week is not significant 
+#Disturbance period is not significant 
+
+plot(elk_wednesday_model)
+#Not sure what this plot is saying?
+
+write_csv(elk_wednesday_model_3_data, "data/elk.wednesday.model.data.05.csv")
 ```
 

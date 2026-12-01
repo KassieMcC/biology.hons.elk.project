@@ -30,7 +30,18 @@ new.obs <- data.02 %>%
   # observation number, so each observation greater than 1800 seconds becomes
   # a new observation until the next new observation is encountered. I've also 
   # added 1 to the cumsum because the first observation number is zero.
-  mutate(observation = cumsum(time_diff > 1800 & !is.na(time_diff)) + 1)
+  mutate(observation = cumsum(time_diff > 1800 & !is.na(time_diff)) + 1) %>%
+  ungroup() %>%
+  group_by(location, image_date_time) %>%
+  slice(1) %>%
+  ungroup()
+
+
+new.obs <- new.obs %>%
+  group_by(location, observation) %>%
+  filter(image_date_time == min(image_date_time)) %>%
+  ungroup() 
+
 
 write_csv(new.obs, "data/clean.new.obs.elk.data.03.csv")
 

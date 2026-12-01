@@ -1,0 +1,51 @@
+---
+title: "elk.data.04"
+author: "Kassie McCurrach"
+date: "2026-12-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+##**Load Packages
+```{r}
+library(mgcv)
+library(tidyverse)
+```
+
+##**Human Presence Impacting Elk Temporal Activity Visualization
+```{r}
+
+```
+
+##**Elk Temporal Activity Patterns Across Three Disturbance Periods Visualization
+```{r}
+elk.counts.model.data.04 <- read_csv("data/elk.counts.model.data.04.csv")
+#First have to load the data 
+
+ggplot(elk.counts.model.data.04, aes(x = hour, y = observations, colour = disturbance_period)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Hour of Day",
+    y = "Number of Elk Observations",
+    colour = "Disturbance Period") +
+  theme_minimal()
+```
+
+##**Elk Activity Patterns on Wednesday Compared to Other Days Visualization
+```{r}
+elk.wednesday.model.data.05 <- read_csv("data/elk.wednesday.model.data.05.csv")
+#First have to load the data 
+  
+ggplot(elk.wednesday.model.data.05, aes(x = disturbance_period, y = observations, fill = day_of_week)) +
+  geom_col(position = "dodge") +
+  labs(
+    x = "Disturbance Period",
+    y = "Number of Elk Observations",
+    fill = "Day of Week") +
+  theme_classic()
+```
+
