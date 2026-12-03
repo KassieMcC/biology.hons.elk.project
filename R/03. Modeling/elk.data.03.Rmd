@@ -11,7 +11,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ##**Load Packages
 ```{r}
-library(mgcv)
+library(mgcViz)
 library(tidyverse)
 ```
 
@@ -27,13 +27,13 @@ data.03 <- read_csv("data/clean.new.obs.elk.data.03.csv")
 
 ##**Elk Temporal Activity Patterns Across Three Disturbance Periods Model
 ```{r}
-elk_counts_model_2_data <- data.03 %>%
+elk.counts.model.2.data <- data.03 %>%
   group_by(disturbance_period, time_period, hour) %>%
   summarise(
     observations = n())
 #I calculated the number of observations across time periods at each hour of the day while also categorizing them into the disturbance periods as well (quiet recreation, archery hunting, rifle hunting).
 
-elk_counts_model_2_data$disturbance_period <- factor(elk_counts_model_2_data$disturbance_period)
+elk.counts.model.2.data$disturbance_period <- factor(elk.counts.model.2.data$disturbance_period)
 #Making disturbance period a factor in order to model it.
 
 elk_dist_period_model <- gam(
@@ -44,26 +44,36 @@ elk_dist_period_model <- gam(
     s(hour, by = disturbance_period, bs = "cc"),
   family = nb(),
   method = "REML",
-  data = elk_counts_model_2_data)
+  data = elk.counts.model.2.data)
 
 summary(elk_dist_period_model)
 #Quiet recreation is significant
 #No significant difference between time periods
 
 plot(elk_dist_period_model)
-#not entirely sure what this plot is saying?
+#Plot this using mgcViz once I have more data! 
 
-write_csv(elk_counts_model_2_data, "data/elk.counts.model.data.04.csv")
+write_csv(elk.counts.model.2.data, "data/elk.counts.model.2.data.csv")
 ```
 
 ##**Elk Activity Patterns on Wednesday Compared to Other Days Model
 ```{r}
-elk_wednesday_model_3_data <- data.03 %>%
+elk.wednesday.model.3.data <- data.03 %>%
   group_by(day_of_week, disturbance_period, time_period, hour) %>%
   summarise(
     observations = n())
 
-elk_wednesday_model_3_data$day_of_week <- factor(elk_wednesday_model_3_data$day_of_week)
+elk.wednesday.model.3.data$day_of_week <- factor(elk.wednesday.model.3.data$day_of_week)
+
+prelim_elk_wednesday_model <- gam(
+  observations ~
+    day_of_week +
+    s(hour, bs = "cc") +
+    s(hour, by = day_of_week, bs = "cc"),
+  family = nb(),
+  method = "REML",
+  data = elk.wednesday.model.3.data)
+#Preliminary model since we do not have enough data
 
 elk_wednesday_model <- gam(
   observations ~
@@ -73,15 +83,17 @@ elk_wednesday_model <- gam(
     s(hour, by = day_of_week, bs = "cc"),
   family = nb(),
   method = "REML",
-  data = elk_wednesday_model_3_data)
+  data = elk.wednesday.model.3.data)
+#Use this model once I have more data
 
-summary(elk_wednesday_model)
+summary(prelim_elk_wednesday_model)
+#There is a decrease in the number of observations on Wednesdays however it is not significant. Could be a result of limited data (only having data for quiet recreation).
 #Differences in observations on Wednesdays compared to other days of the week is not significant 
-#Disturbance period is not significant 
+
 
 plot(elk_wednesday_model)
-#Not sure what this plot is saying?
+#Plot this using mgcViz once I have more data!
 
-write_csv(elk_wednesday_model_3_data, "data/elk.wednesday.model.data.05.csv")
+write_csv(elk.wednesday.model.3.data, "data/elk.wednesday.model.3.data.csv")
 ```
 

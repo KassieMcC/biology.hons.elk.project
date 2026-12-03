@@ -15,6 +15,17 @@ library(mgcv)
 library(tidyverse)
 ```
 
+##**Preliminary Vizualization Of Elk Activity Timing Throughout The Day
+```{r}
+ggplot(data.03, aes(x = hour)) +
+  geom_histogram(binwidth = 1, boundary = 0, colour = "black", fill = "tan") +
+  geom_density (aes(y = after_stat(density * 1 * length(data.03$hour)))) +
+  scale_x_continuous(breaks = 0:23) +
+  labs(x = "Hour of Day", y = "Number of Observations") +
+  theme_minimal()
+#Had to scale the density curve to the histogram
+```
+
 ##**Human Presence Impacting Elk Temporal Activity Visualization
 ```{r}
 
@@ -22,10 +33,10 @@ library(tidyverse)
 
 ##**Elk Temporal Activity Patterns Across Three Disturbance Periods Visualization
 ```{r}
-elk.counts.model.data.04 <- read_csv("data/elk.counts.model.data.04.csv")
+elk.counts.model.2.data <- read_csv("data/elk.counts.model.2.data.csv")
 #First have to load the data 
 
-ggplot(elk.counts.model.data.04, aes(x = hour, y = observations, colour = disturbance_period)) +
+ggplot(elk.counts.model.2.data, aes(x = hour, y = observations, colour = disturbance_period)) +
   geom_line() +
   geom_point() +
   labs(
@@ -37,15 +48,24 @@ ggplot(elk.counts.model.data.04, aes(x = hour, y = observations, colour = distur
 
 ##**Elk Activity Patterns on Wednesday Compared to Other Days Visualization
 ```{r}
-elk.wednesday.model.data.05 <- read_csv("data/elk.wednesday.model.data.05.csv")
+elk.wednesday.model.3.data <- read_csv("data/elk.wednesday.model.3.data.csv")
 #First have to load the data 
+
+wednesday_proportions <- elk.wednesday.model.3.data %>%
+  group_by(disturbance_period) %>%
+  summarise(
+    total_observations = n(),
+    wednesday_observations = sum(day_of_week == "Wednesday"),
+    proportion = wednesday_observations / total_observations)
+#Calculate the proportion of elk observations that happen on Wednesday in all disturbance periods.
   
-ggplot(elk.wednesday.model.data.05, aes(x = disturbance_period, y = observations, fill = day_of_week)) +
-  geom_col(position = "dodge") +
+ggplot(wednesday_proportions, aes(x = disturbance_period, y = proportion, fill = disturbance_period)) +
+  geom_col() +
   labs(
     x = "Disturbance Period",
-    y = "Number of Elk Observations",
-    fill = "Day of Week") +
-  theme_classic()
+    y = "Proportion of Observations on Wednesday",
+    fill = "Disturbance Period") +
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 1))
 ```
 

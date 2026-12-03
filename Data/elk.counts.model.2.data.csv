@@ -1,0 +1,31 @@
+disturbance_period,time_period,hour,observations
+Archery Hunting,Day,7,1
+Archery Hunting,Day,10,1
+Archery Hunting,Day,19,1
+Archery Hunting,Night,5,1
+Archery Hunting,Night,6,1
+Quiet Recreation,Day,5,1
+Quiet Recreation,Day,6,4
+Quiet Recreation,Day,7,8
+Quiet Recreation,Day,8,5
+Quiet Recreation,Day,9,3
+Quiet Recreation,Day,10,1
+Quiet Recreation,Day,11,2
+Quiet Recreation,Day,12,3
+Quiet Recreation,Day,14,1
+Quiet Recreation,Day,15,1
+Quiet Recreation,Day,17,2
+Quiet Recreation,Day,18,3
+Quiet Recreation,Day,19,8
+Quiet Recreation,Day,20,2
+Quiet Recreation,Day,21,2
+Quiet Recreation,Evening twilight,22,1
+Quiet Recreation,Morning twilight,5,4
+Quiet Recreation,Morning twilight,6,3
+Quiet Recreation,Night,0,1
+Quiet Recreation,Night,1,7
+Quiet Recreation,Night,2,2
+Quiet Recreation,Night,4,1
+Quiet Recreation,Night,5,6
+Quiet Recreation,Night,22,2
+Quiet Recreation,Night,23,1

@@ -1,0 +1,39 @@
+day_of_week,disturbance_period,time_period,hour,observations
+Other days,Archery Hunting,Day,7,1
+Other days,Archery Hunting,Day,19,1
+Other days,Quiet Recreation,Day,5,1
+Other days,Quiet Recreation,Day,6,4
+Other days,Quiet Recreation,Day,7,5
+Other days,Quiet Recreation,Day,8,4
+Other days,Quiet Recreation,Day,9,3
+Other days,Quiet Recreation,Day,10,1
+Other days,Quiet Recreation,Day,11,1
+Other days,Quiet Recreation,Day,12,2
+Other days,Quiet Recreation,Day,14,1
+Other days,Quiet Recreation,Day,15,1
+Other days,Quiet Recreation,Day,17,2
+Other days,Quiet Recreation,Day,18,3
+Other days,Quiet Recreation,Day,19,6
+Other days,Quiet Recreation,Day,20,2
+Other days,Quiet Recreation,Day,21,1
+Other days,Quiet Recreation,Evening twilight,22,1
+Other days,Quiet Recreation,Morning twilight,5,3
+Other days,Quiet Recreation,Morning twilight,6,3
+Other days,Quiet Recreation,Night,0,1
+Other days,Quiet Recreation,Night,1,7
+Other days,Quiet Recreation,Night,2,2
+Other days,Quiet Recreation,Night,4,1
+Other days,Quiet Recreation,Night,5,4
+Other days,Quiet Recreation,Night,22,2
+Other days,Quiet Recreation,Night,23,1
+Wednesday,Archery Hunting,Day,10,1
+Wednesday,Archery Hunting,Night,5,1
+Wednesday,Archery Hunting,Night,6,1
+Wednesday,Quiet Recreation,Day,7,3
+Wednesday,Quiet Recreation,Day,8,1
+Wednesday,Quiet Recreation,Day,11,1
+Wednesday,Quiet Recreation,Day,12,1
+Wednesday,Quiet Recreation,Day,19,2
+Wednesday,Quiet Recreation,Day,21,1
+Wednesday,Quiet Recreation,Morning twilight,5,1
+Wednesday,Quiet Recreation,Night,5,2
